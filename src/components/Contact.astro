@@ -1,5 +1,6 @@
 ---
 import { web3formsAccessKey } from '../config';
+import { getRelativeLocaleUrl } from 'astro:i18n';
 import { useTranslations, type Lang } from '../i18n/ui';
 
 interface Props {
@@ -92,6 +93,10 @@ const waMsg = encodeURIComponent(t('contact.wa.msg'));
           {t('form.send')}
         </button>
         <p class="form-status" role="status" aria-live="polite"></p>
+        <p class="form-privacy text-label-sm">
+          {t('form.privacy')}{' '}
+          <a href={getRelativeLocaleUrl(lang, 'privacidad')}>{t('footer.privacy').toLowerCase()}</a>.
+        </p>
       </form>
     )}
   </div>

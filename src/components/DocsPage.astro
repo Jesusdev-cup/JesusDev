@@ -18,7 +18,7 @@ const { lang, entry, docs } = Astro.props;
 const { Content, headings } = await render(entry);
 const t = useTranslations(lang);
 
-const prefix = lang === 'en' ? 'en/' : 'es/';
+const prefix = lang === 'es' ? 'es/' : 'en/';
 const slugOf = (e: CollectionEntry<'docs'>) => e.id.slice(prefix.length);
 const current = slugOf(entry);
 const title = `${entry.data.title} — yohacase`;
@@ -81,7 +81,7 @@ const toc = headings.filter((h) => h.depth === 2 || h.depth === 3);
         <h1>{entry.data.title}</h1>
         <p class="docs-lede">{entry.data.description}</p>
         <Content />
-        <nav class="docs-pager" aria-label={lang === 'es' ? 'Paginación de documentos' : 'Docs pagination'}>
+        <nav class="docs-pager" aria-label={lang === 'es' ? 'Paginación de documentos' : lang === 'pt' ? 'Paginação de documentos' : 'Docs pagination'}>
           {prev ? (
             <a class="docs-pager-link prev" href={getRelativeLocaleUrl(lang, `docs/${slugOf(prev)}`)}>
               <span class="docs-pager-dir">← {t('docs.prev')}</span>

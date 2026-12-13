@@ -17,13 +17,19 @@ const base = import.meta.env.BASE_URL;
 const canonical = new URL(Astro.url.pathname, site);
 const esUrl = new URL(getRelativeLocaleUrl('es'), site);
 const enUrl = new URL(getRelativeLocaleUrl('en'), site);
+const ptUrl = new URL(getRelativeLocaleUrl('pt'), site);
 const ogImage = new URL(`${base}/og.png`, site);
 
 const jsonLd = {
   '@context': 'https://schema.org',
   '@type': 'Person',
   name: 'Jesús Gabriel Cupello Salguero',
-  jobTitle: lang === 'es' ? 'Desarrollador de Software' : 'Software Developer',
+  jobTitle:
+    lang === 'es'
+      ? 'Desarrollador de Software'
+      : lang === 'pt'
+        ? 'Desenvolvedor de Software'
+        : 'Software Developer',
   url: site.href,
   email: 'mailto:gabrielcupello@hotmail.com',
   telephone: '+584145255554',
@@ -52,13 +58,14 @@ const jsonLd = {
     <link rel="canonical" href={canonical} />
     <link rel="alternate" hreflang="es" href={esUrl} />
     <link rel="alternate" hreflang="en" href={enUrl} />
+    <link rel="alternate" hreflang="pt" href={ptUrl} />
     <link rel="alternate" hreflang="x-default" href={esUrl} />
     <meta property="og:type" content="website" />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
     <meta property="og:url" content={canonical} />
     <meta property="og:image" content={ogImage} />
-    <meta property="og:locale" content={lang === 'es' ? 'es_VE' : 'en_US'} />
+    <meta property="og:locale" content={{ es: 'es_VE', en: 'en_US', pt: 'pt_BR' }[lang]} />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content={title} />
     <meta name="twitter:description" content={description} />
@@ -80,17 +87,15 @@ const jsonLd = {
         } catch {}
       })();
 
-      // Language auto-detect: first visit to "/" redirects EN browsers to /en/.
-      // A stored choice (lang toggle click) always wins.
+      // Language auto-detect: first visit to "/" redirects EN/PT browsers
+      // to their locale. A stored choice (lang toggle click) always wins.
       (() => {
         try {
           const stored = localStorage.getItem('jg-lang');
-          if (
-            !stored &&
-            location.pathname === `${base}/` &&
-            (navigator.language || '').toLowerCase().startsWith('en')
-          ) {
-            location.replace(`${base}/en/`);
+          if (!stored && location.pathname === `${base}/`) {
+            const nl = (navigator.language || '').toLowerCase();
+            if (nl.startsWith('en')) location.replace(`${base}/en/`);
+            else if (nl.startsWith('pt')) location.replace(`${base}/pt/`);
           }
         } catch {}
       })();

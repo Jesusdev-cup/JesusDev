@@ -18,7 +18,7 @@ let rel = Astro.url.pathname.startsWith(base)
   ? Astro.url.pathname.slice(base.length)
   : Astro.url.pathname;
 rel = rel.replace(/^\//, '').replace(/\/$/, '');
-const route = lang === 'en' ? rel.replace(/^en\/?/, '') : rel;
+const route = rel.replace(/^(en|pt)\/?/, '');
 const segment = route.split('/')[0];
 const activeKey =
   segment === 'work' ? 'projects' : segment === 'docs' ? 'yohacase' : segment;
@@ -72,6 +72,7 @@ const activeKey =
       <div class="lang-toggle">
         <a href={getRelativeLocaleUrl('es', route)} class={lang === 'es' ? 'active' : ''}>ES</a>
         <a href={getRelativeLocaleUrl('en', route)} class={lang === 'en' ? 'active' : ''}>EN</a>
+        <a href={getRelativeLocaleUrl('pt', route)} class={lang === 'pt' ? 'active' : ''}>PT</a>
       </div>
       <a
         class="gh-icon"

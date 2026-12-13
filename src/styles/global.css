@@ -596,6 +596,15 @@ section {
   font-size: 0.78rem;
 }
 
+.footer-legal a {
+  color: var(--muted);
+  text-decoration: none;
+}
+
+.footer-legal a:hover {
+  color: var(--accent);
+}
+
 /* ---------- Reveal ---------- */
 .reveal {
   opacity: 0;

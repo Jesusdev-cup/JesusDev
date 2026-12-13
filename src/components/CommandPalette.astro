@@ -3,7 +3,7 @@ import { getRelativeLocaleUrl } from 'astro:i18n';
 import { getCollection } from 'astro:content';
 import { projects } from '../data/projects';
 import { docsGroups } from '../data/docsNav';
-import { useTranslations, type Lang } from '../i18n/ui';
+import { languages, useTranslations, type Lang } from '../i18n/ui';
 
 interface Props {
   lang: Lang;
@@ -12,7 +12,7 @@ interface Props {
 const { lang } = Astro.props;
 const t = useTranslations(lang);
 
-const prefix = lang === 'en' ? 'en/' : 'es/';
+const prefix = lang === 'es' ? 'es/' : 'en/';
 const docs = await getCollection('docs', ({ id }) => id.startsWith(prefix));
 const docItems = docsGroups.flatMap((g) =>
   g.slugs
@@ -47,11 +47,13 @@ const items = [
     href: getRelativeLocaleUrl(lang, `work/${p.name}`),
     group: t('cmdk.projects'),
   })),
-  {
-    label: lang === 'es' ? 'English version' : 'Versión en español',
-    href: lang === 'es' ? getRelativeLocaleUrl('en') : getRelativeLocaleUrl('es'),
-    group: t('cmdk.actions'),
-  },
+  ...(Object.keys(languages) as Lang[])
+    .filter((l) => l !== lang)
+    .map((l) => ({
+      label: languages[l],
+      href: getRelativeLocaleUrl(l),
+      group: t('cmdk.actions'),
+    })),
   {
     label: 'GitHub ↗',
     href: 'https://github.com/Jesusdev-cup',

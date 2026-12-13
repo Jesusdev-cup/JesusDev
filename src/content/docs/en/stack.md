@@ -8,13 +8,14 @@ The stack does not change per project. This is the full list:
 
 | Layer | Tools |
 |---|---|
-| Backend / CMS | WordPress · PHP 8 · REST API |
+| Backend / CMS | WordPress · PHP 8 · NestJS · REST API |
 | Front-end | Vanilla JS · React · Tailwind |
-| Data | MySQL · SQLite · Supabase · PocketBase |
+| Mobile | Flutter · Dart · Cubit |
+| Data | PostgreSQL · Prisma · MySQL · SQLite · Supabase · PocketBase |
 | Extension | Chrome MV3 · service workers |
-| Sites | Astro (static output) |
+| Sites | Astro (static output) · Firebase Hosting |
 | Design | Karibase (in-house design system) |
-| Automation | n8n · Make · Google Apps Script |
+| Automation | n8n · Make · Google Apps Script · Playwright |
 
 ## Why fixed
 

@@ -7,7 +7,7 @@ export interface DocsGroup {
 
 export const docsGroups: DocsGroup[] = [
   {
-    label: { es: 'Guía', en: 'Guide' },
+    label: { es: 'Guía', en: 'Guide', pt: 'Guia' },
     slugs: [
       'introduccion',
       'pilares',
@@ -20,15 +20,15 @@ export const docsGroups: DocsGroup[] = [
     ],
   },
   {
-    label: { es: 'En la práctica', en: 'In practice' },
+    label: { es: 'En la práctica', en: 'In practice', pt: 'Na prática' },
     slugs: ['aplicar', 'frameworks', 'ejemplo-plugin', 'ejemplos-web', 'ejemplos-plugins'],
   },
   {
-    label: { es: 'Referencia', en: 'Reference' },
+    label: { es: 'Referencia', en: 'Reference', pt: 'Referência' },
     slugs: ['principios', 'seguridad', 'antipatrones', 'checklist'],
   },
   {
-    label: { es: 'Ecosistema', en: 'Ecosystem' },
+    label: { es: 'Ecosistema', en: 'Ecosystem', pt: 'Ecossistema' },
     slugs: ['proyectos', 'karibase'],
   },
 ];

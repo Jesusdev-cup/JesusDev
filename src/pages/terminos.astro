@@ -1,0 +1,74 @@
+---
+import Page from '../components/Page.astro';
+import { getRelativeLocaleUrl } from 'astro:i18n';
+import { useTranslations } from '../i18n/ui';
+
+const t = useTranslations('es');
+---
+
+<Page
+  lang="es"
+  title="Términos de uso — Jesús Gabriel Cupello"
+  description="Condiciones de uso de este portafolio: propiedad intelectual, formulario de contacto, garantías y ley aplicable."
+  cta={false}
+>
+  <section class="section">
+    <div class="container">
+      <article class="docs-article">
+        <h1>Términos de uso</h1>
+        <p><strong>Última actualización:</strong> 3 de diciembre de 2026</p>
+
+        <h2>1. Titular y objeto</h2>
+        <p>Estos términos regulan el uso de este portafolio personal, operado por <strong>Jesús Gabriel Cupello Salguero</strong>, persona natural domiciliada en <strong>Cabudare, estado Lara, Venezuela</strong>.</p>
+        <p>Contacto: <a href="mailto:gabrielcupello@hotmail.com">gabrielcupello@hotmail.com</a> · WhatsApp <a href="https://wa.me/584145255554" target="_blank" rel="noopener noreferrer">+58 414 525 5554</a>.</p>
+        <p>Al navegar por el sitio o usar el formulario aceptas estos términos.</p>
+
+        <h2>2. Qué es este sitio</h2>
+        <ul>
+          <li>Un <strong>portafolio personal</strong> con información sobre mi experiencia, proyectos, habilidades y método de trabajo.</li>
+          <li>Un <strong>CV descargable</strong> en PDF.</li>
+          <li>Un <strong>formulario de contacto</strong> y enlaces directos (correo, WhatsApp, LinkedIn, GitHub).</li>
+          <li>Documentación del método de trabajo «yohacase».</li>
+        </ul>
+
+        <h2>3. Información y contratación</h2>
+        <ul>
+          <li>El contenido es <strong>informativo</strong>: los proyectos mostrados son reales, pero los detalles y el código viven en repositorios privados de cliente y se comparten solo con su permiso.</li>
+          <li>Nada de lo publicado constituye una oferta vinculante; cualquier encargo se formaliza por escrito entre ambas partes.</li>
+        </ul>
+
+        <h2>4. Uso permitido y prohibido</h2>
+        <ul>
+          <li>Usar el sitio con su finalidad prevista: conocer mi trabajo y contactarme.</li>
+          <li>Queda prohibido: enviar por el formulario contenido ilegal o spam, suplantar identidades, extraer contenido con fines de copia o intentar afectar el funcionamiento del sitio.</li>
+        </ul>
+
+        <h2>5. Propiedad intelectual</h2>
+        <ul>
+          <li>El contenido del sitio — textos, diseño, marca «JesusDev», método «yohacase», documentación y código público — es titularidad de Jesús Gabriel Cupello Salguero, salvo que se indique lo contrario. © {new Date().getFullYear()} Todos los derechos reservados.</li>
+          <li>Los proyectos realizados para clientes pertenecen a sus respectivos titulares; se muestran como referencia de trabajo.</li>
+          <li>Los repositorios públicos enlazados se rigen por la licencia que cada uno declare.</li>
+        </ul>
+
+        <h2>6. Exención de garantías y responsabilidad</h2>
+        <ul>
+          <li>El sitio se ofrece <strong>«tal cual»</strong>, sin garantías de disponibilidad, exactitud o actualización permanente.</li>
+          <li>No respondo por daños indirectos, lucro cesante ni decisiones tomadas con base en el contenido informativo del sitio.</li>
+          <li>No controlo ni respondo de los servicios de terceros enlazados (GitHub, WhatsApp/Meta, LinkedIn, Web3Forms, GoatCounter).</li>
+        </ul>
+
+        <h2>7. Cuentas y suspensión</h2>
+        <p>Este sitio <strong>no tiene cuentas de usuario</strong>: no existe registro ni inicio de sesión. Puedo suspender el acceso por abuso o por mantenimiento, sin aviso previo en casos de abuso.</p>
+
+        <h2>8. Protección de datos</h2>
+        <p>El tratamiento de datos personales se rige por la <a href={getRelativeLocaleUrl('es', 'privacidad')}>Política de privacidad</a>, que forma parte de estos términos.</p>
+
+        <h2>9. Ley aplicable y jurisdicción</h2>
+        <p>Estos términos se rigen por las leyes de la <strong>República Bolivariana de Venezuela</strong>. Cualquier controversia se someterá a los tribunales competentes del <strong>estado Lara, Venezuela</strong>, salvo que la ley disponga otra cosa de forma imperativa.</p>
+
+        <h2>10. Cambios</h2>
+        <p>Puedo actualizar estos términos; la versión vigente es la publicada en esta página con su fecha.</p>
+      </article>
+    </div>
+  </section>
+</Page>

@@ -29,7 +29,7 @@ const { lang } = Astro.props;
 const t = useTranslations(lang);
 const title = `yohacase — ${t('site.title')}`;
 
-const prefix = lang === 'en' ? 'en/' : 'es/';
+const prefix = lang === 'es' ? 'es/' : 'en/';
 const docs = await getCollection('docs', ({ id }) => id.startsWith(prefix));
 const bySlug = (s: string) => docs.find((d) => d.id === `${prefix}${s}`);
 

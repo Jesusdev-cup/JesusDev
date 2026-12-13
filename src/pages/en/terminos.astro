@@ -1,0 +1,74 @@
+---
+import Page from '../../components/Page.astro';
+import { getRelativeLocaleUrl } from 'astro:i18n';
+import { useTranslations } from '../../i18n/ui';
+
+const t = useTranslations('en');
+---
+
+<Page
+  lang="en"
+  title="Terms of Use — Jesús Gabriel Cupello"
+  description="Terms governing the use of this portfolio: intellectual property, contact form, warranties and applicable law."
+  cta={false}
+>
+  <section class="section">
+    <div class="container">
+      <article class="docs-article">
+        <h1>Terms of Use</h1>
+        <p><strong>Last updated:</strong> December 3, 2026</p>
+
+        <h2>1. Owner and purpose</h2>
+        <p>These terms govern the use of this personal portfolio, operated by <strong>Jesús Gabriel Cupello Salguero</strong>, an individual based in <strong>Cabudare, Lara state, Venezuela</strong>.</p>
+        <p>Contact: <a href="mailto:gabrielcupello@hotmail.com">gabrielcupello@hotmail.com</a> · WhatsApp <a href="https://wa.me/584145255554" target="_blank" rel="noopener noreferrer">+58 414 525 5554</a>.</p>
+        <p>By browsing the site or using the form you accept these terms.</p>
+
+        <h2>2. What this site is</h2>
+        <ul>
+          <li>A <strong>personal portfolio</strong> with information about my experience, projects, skills and working method.</li>
+          <li>A downloadable <strong>CV</strong> (PDF).</li>
+          <li>A <strong>contact form</strong> and direct links (email, WhatsApp, LinkedIn, GitHub).</li>
+          <li>Documentation of the "yohacase" working method.</li>
+        </ul>
+
+        <h2>3. Information and hiring</h2>
+        <ul>
+          <li>All content is <strong>informational</strong>: the projects shown are real, but details and source code live in private client repositories and are shared only with their permission.</li>
+          <li>Nothing published here constitutes a binding offer; any engagement is formalized in writing between both parties.</li>
+        </ul>
+
+        <h2>4. Allowed and prohibited use</h2>
+        <ul>
+          <li>Use the site for its intended purpose: learning about my work and contacting me.</li>
+          <li>Prohibited: sending illegal content or spam through the form, impersonating others, scraping content for copying, or attempting to disrupt the site.</li>
+        </ul>
+
+        <h2>5. Intellectual property</h2>
+        <ul>
+          <li>The site's content — texts, design, the "JesusDev" brand, the "yohacase" method, documentation and public code — belongs to Jesús Gabriel Cupello Salguero unless stated otherwise. © {new Date().getFullYear()} All rights reserved.</li>
+          <li>Client projects belong to their respective owners and are shown as work references.</li>
+          <li>Linked public repositories are governed by their own declared licenses.</li>
+        </ul>
+
+        <h2>6. Disclaimer of warranties and liability</h2>
+        <ul>
+          <li>The site is provided <strong>"as is"</strong>, with no warranties of availability, accuracy or permanent updating.</li>
+          <li>I am not liable for indirect damages, lost profits, or decisions made based on the site's informational content.</li>
+          <li>I do not control and am not responsible for linked third-party services (GitHub, WhatsApp/Meta, LinkedIn, Web3Forms, GoatCounter).</li>
+        </ul>
+
+        <h2>7. Accounts and suspension</h2>
+        <p>This site <strong>has no user accounts</strong>: there is no registration or sign-in. Access may be suspended for abuse or maintenance, without prior notice in cases of abuse.</p>
+
+        <h2>8. Data protection</h2>
+        <p>The processing of personal data is governed by the <a href={getRelativeLocaleUrl('en', 'privacidad')}>Privacy Policy</a>, which forms part of these terms.</p>
+
+        <h2>9. Applicable law and jurisdiction</h2>
+        <p>These terms are governed by the laws of the <strong>Bolivarian Republic of Venezuela</strong>. Any dispute shall be submitted to the competent courts of <strong>Lara state, Venezuela</strong>, unless the law imperatively provides otherwise.</p>
+
+        <h2>10. Changes</h2>
+        <p>I may update these terms; the version published on this page with its date is the current one.</p>
+      </article>
+    </div>
+  </section>
+</Page>

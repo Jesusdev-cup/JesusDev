@@ -18,6 +18,16 @@ The method is not theory — these products run it in production:
   plugins reusable in any project.
 - **lienzo-astra** — convention over configuration as a theme: everything is
   tuned from the Customizer, nothing hardcoded.
+- **minuflow** — multi-tenant QR menu & ordering SaaS: one domain model
+  shipped as four products (React app, Astro site, NestJS server, Flutter
+  app) with a single source of truth per layer.
+- **teradev-web-kit** — commercial pipeline as chainable commands: one
+  business rule = one function, the CSV is the contract, every step is
+  resumable and reversible.
+- **teradev-social-kit** — the same pipeline applied to social media: a twin
+  kit sharing data format and rules, proof the method replicates.
+- **flow-apps** — five Flutter molds with the same anatomy (`contract.dart`
+  + `shared/ui`): a new mobile product plugs in without touching the rest.
 
 ## Karibase, the central piece
 

@@ -1,0 +1,79 @@
+---
+import Page from '../../components/Page.astro';
+import { getRelativeLocaleUrl } from 'astro:i18n';
+import { useTranslations } from '../../i18n/ui';
+
+const t = useTranslations('pt');
+---
+
+<Page
+  lang="pt"
+  title="Política de Privacidade — Jesús Gabriel Cupello"
+  description="Quais dados este site coleta, para que são usados, com quem são compartilhados e como solicitar a exclusão."
+  cta={false}
+>
+  <section class="section">
+    <div class="container">
+      <article class="docs-article">
+        <h1>Política de Privacidade</h1>
+        <p><strong>Última atualização:</strong> 3 de dezembro de 2026</p>
+
+        <h2>Quem é o responsável</h2>
+        <p>O responsável pelo tratamento dos dados é <strong>Jesús Gabriel Cupello Salguero</strong>, pessoa física baseada em <strong>Cabudare, estado de Lara, Venezuela</strong>.</p>
+        <ul>
+          <li>Contato de privacidade: <a href="mailto:gabrielcupello@hotmail.com">gabrielcupello@hotmail.com</a></li>
+          <li>WhatsApp: <a href="https://wa.me/584145255554" target="_blank" rel="noopener noreferrer">+58 414 525 5554</a></li>
+        </ul>
+
+        <h2>Quais dados este site coleta</h2>
+        <ul>
+          <li><strong>Nome, email e mensagem</strong> — somente se você usar o formulário de contato, para que eu possa responder.</li>
+          <li><strong>Seu número de telefone</strong> — aparece automaticamente se você me escrever pelo WhatsApp.</li>
+          <li><strong>Dados técnicos da visita</strong> (IP, navegador, data, página) — gerados pelo GitHub Pages como parte do serviço de hospedagem.</li>
+          <li><strong>Métricas de visita anônimas</strong> — somente quando o contador GoatCounter está ativado; não usa cookies e não identifica pessoas.</li>
+        </ul>
+        <p><strong>Preferências que vivem apenas no seu dispositivo:</strong> o tema claro/escuro (<code>jg-theme</code>) e o idioma escolhido (<code>jg-lang</code>) ficam armazenados no armazenamento local do seu navegador e nunca são enviados a nenhum servidor.</p>
+
+        <h2>O que este site NÃO faz</h2>
+        <ul>
+          <li>Sem cookies próprios nem de terceiros.</li>
+          <li>Sem contas de usuário nem cadastro.</li>
+          <li>Sem publicidade e sem venda de dados.</li>
+          <li>Sem acesso a câmera, fotos, localização ou notificações.</li>
+          <li>Sem criação de perfis ou decisões automatizadas sobre você.</li>
+        </ul>
+
+        <h2>Com quem os dados são compartilhados</h2>
+        <ul>
+          <li><strong>Web3Forms</strong> — processa o formulário de contato e encaminha seu nome, email e mensagem para a minha caixa de entrada. Somente quando você envia o formulário.</li>
+          <li><strong>WhatsApp / Meta</strong> — seu nome, número de telefone e mensagem, somente se você optar por me contatar por esse canal.</li>
+          <li><strong>GitHub Pages (Microsoft)</strong> — logs técnicos de cada visita, como operador de hospedagem.</li>
+          <li><strong>GoatCounter</strong> — estatísticas de visita anônimas, somente se o recurso estiver ativado.</li>
+        </ul>
+
+        <h2>Por quanto tempo os dados são guardados</h2>
+        <ul>
+          <li><strong>Emails e conversas de WhatsApp:</strong> durante a relação e até 24 meses após o último contato, salvo obrigação legal que exija prazo maior.</li>
+          <li><strong>Logs do GitHub Pages:</strong> conforme a política de retenção do GitHub.</li>
+          <li><strong>Preferências locais:</strong> até você excluí-las no seu navegador.</li>
+        </ul>
+
+        <h2>Seus direitos</h2>
+        <p>Você pode solicitar <strong>acesso, retificação, exclusão ou oposição</strong> em relação aos seus dados a qualquer momento:</p>
+        <ol>
+          <li>Escreva para <a href="mailto:gabrielcupello@hotmail.com">gabrielcupello@hotmail.com</a> com o assunto «Privacidade».</li>
+          <li>Diga o que precisa e de qual email ou telefone você me contatou.</li>
+          <li>Respondo em até 15 dias úteis.</li>
+        </ol>
+
+        <h2>Crianças</h2>
+        <p>Este site é voltado a empresas e profissionais. Não coleta conscientemente dados de menores de 14 anos.</p>
+
+        <h2>Alterações e lei aplicável</h2>
+        <p>As alterações serão publicadas nesta página com sua data de atualização. Esta política se rege pelas leis da <strong>Venezuela</strong>, em particular o Artigo 28 (habeas data) da Constituição da República Bolivariana da Venezuela.</p>
+
+        <p><a href={getRelativeLocaleUrl('pt', 'terminos')}>Veja também: Termos de uso →</a></p>
+      </article>
+    </div>
+  </section>
+</Page>
